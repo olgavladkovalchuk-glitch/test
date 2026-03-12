@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПОРТФОЛИО ПРО // Behance Style</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        :root {
+            --bg-main: #F9F9F9;
+            --bg-card: #FFFFFF;
+            --bg-header: #FFFFFF;
+
+            --text-primary: #191919;
+            --text-secondary: #696969;
+            --text-tertiary: #999999;
+
+            --behance-blue: #0057FF;
+            --behance-blue-hover: #0047D1;
+
+            --border-color: #EBEBEB;
+            --border-focus: #191919;
+
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+            --shadow-card: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-hover: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #121212;
+            --bg-card: #191919;
+            --bg-header: #191919;
+
+            --text-primary: #FFFFFF;
+            --text-secondary: #999999;
+            --text-tertiary: #696969;
+
+            --border-color: #333333;
+            --border-focus: #FFFFFF;
+
+            --shadow-card: none;
+            --shadow-hover: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            margin: 0; padding: 0;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .hidden { display: none !important; }
+
+        /* КОНСТРУКТОР */
+        #builder-view {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px 20px 120px 20px;
+        }
+
+        .builder-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .builder-title {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .b-badge {
+            background: var(--text-primary);
+            color: var(--bg-main);
+            font-size: 11px;
+            padding: 3px 6px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .theme-toggle:hover { background: var(--bg-card); }
+
+        .settings-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .settings-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            display: flex; justify-content: space-between;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+
+        .b-input {
+            width: 100%; background: var(--bg-main);
+            border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+            padding: 12px 16px; font-family: var(--font-main); font-size: 15px;
+            color: var(--text-primary); box-sizing: border-box; transition: all 0.2s;
+        }
+        .b-input:focus { outline: none; border-color: var(--border-focus); background: var(--bg-card); }
+        .b-input::placeholder { color: var(--text-tertiary); }
+        textarea.b-input { min-height: 80px; resize: vertical; }
+
+        .prefix-wrap {
+            display: flex; align-items: center; background: var(--bg-main);
+            border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+            overflow: hidden; transition: all 0.2s;
+        }
+        .prefix-wrap:focus-within { border-color: var(--border-focus); background: var(--bg-card); }
+        .prefix-wrap span { padding-left: 16px; color: var(--text-secondary); font-size: 15px; }
+        .prefix-wrap input { border: none; background: transparent; padding-left: 4px; box-shadow: none; }
+        .prefix-wrap input:focus { border: none; background: transparent; }
+
+        .upload-area {
+            background: var(--bg-main); border: 1px dashed var(--text-tertiary);
+            border-radius: var(--radius-sm); padding: 24px; text-align: center;
+            cursor: pointer; position: relative; transition: background 0.2s;
+        }
+        .upload-area:hover { background: var(--bg-card); border-color: var(--text-primary); }
+        .upload-area input { position: absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+
+        .u-icon { color: var(--text-secondary); margin-bottom: 8px; display: flex; justify-content: center; }
+        .u-text { font-size: 14px; font-weight: 600; color: var(--behance-blue); }
+        .u-hint { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; }
+
+        .proj-item {
+            border: 1px solid var(--border-color); border-radius: var(--radius-md);
+            padding: 16px; margin-bottom: 16px; background: var(--bg-main); position: relative;
+        }
+        .remove-btn {
+            position: absolute; top: 16px; right: 16px; background: transparent; border: none;
+            color: var(--text-tertiary); font-size: 13px; cursor: pointer; font-weight: 600;
+        }
+        .remove-btn:hover { color: #E70000; }
+
+        .add-proj-btn {
+            width: 100%; padding: 14px; background: transparent; border: 1px dashed var(--text-tertiary);
+            border-radius: var(--radius-sm); color: var(--text-primary); font-size: 14px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .add-proj-btn:hover { border-color: var(--text-primary); }
+
+        .footer-credits {
+            text-align: center; font-size: 12px; color: var(--text-tertiary);
+            margin-top: 32px; padding-bottom: 20px;
+        }
+        .footer-credits span { font-weight: 700; color: var(--text-secondary); }
+
+        .bottom-action-bar {
+            position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-card);
+            border-top: 1px solid var(--border-color); padding: 16px 20px;
+            display: flex; justify-content: center; gap: 12px; z-index: 100;
+        }
+        .action-container { width: 100%; max-width: 680px; display: flex; gap: 12px; }
+
+        .b-btn {
+            flex: 1; padding: 14px; border-radius: 100px; font-family: var(--font-main);
+            font-size: 15px; font-weight: 700; cursor: pointer; border: none; transition: opacity 0.2s;
+            text-align: center; display: block; text-decoration: none;
+        }
+        .b-btn:hover { opacity: 0.9; }
+        .b-btn-secondary { background: var(--border-color); color: var(--text-primary); }
+        .b-btn-primary { background: var(--behance-blue); color: #FFF; }
+
+
+        /* РЕЖИМ ПРОСМОТРА */
+        #viewer-view { background: var(--bg-main); min-height: 100vh; padding-bottom: 60px; }
+
+        .behance-nav {
+            background: var(--bg-header); border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 50;
+        }
+        .nav-logo { font-size: 18px; font-weight: 900; letter-spacing: -0.5px; }
+        .close-preview { background: var(--bg-main); border: none; border-radius: 20px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+
+        .v-profile-banner { background: var(--bg-card); border-bottom: 1px solid var(--border-color); padding: 40px 20px; text-align: center; }
+        .v-avatar {
+            width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 16px auto;
+            background: var(--border-color); overflow: hidden; display: flex; align-items: center; justify-content: center;
+        }
+        .v-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .v-avatar-icon { color: var(--text-tertiary); }
+
+        .v-name { font-size: 32px; font-weight: 800; color: var(--text-primary); margin: 0 0 8px 0; letter-spacing: -0.5px; }
+        .v-role { font-size: 16px; font-weight: 500; color: var(--text-secondary); margin: 0 0 20px 0; }
+
+        .v-hire-me {
+            display: inline-flex; align-items: center; gap: 8px; background: var(--behance-blue); color: #FFF;
+            padding: 10px 24px; border-radius: 100px; font-size: 15px; font-weight: 700; text-decoration: none; margin-bottom: 24px;
+        }
+        .v-about { max-width: 600px; margin: 0 auto; font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
+
+        .v-portfolio-section { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+        .v-section-title { font-size: 15px; font-weight: 700; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 1px; margin: 0 0 20px 0; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
+        .v-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+
+        .v-card { background: var(--bg-card); border-radius: var(--radius-sm); overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; display: block; }
+        .v-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+        .v-card-img { width: 100%; aspect-ratio: 4/3; background: var(--border-color); object-fit: cover; display: flex; align-items: center; justify-content: center; }
+        .v-card-info { padding: 16px; }
+        .v-card-title { font-size: 15px; font-weight: 700; margin: 0 0 4px 0; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .v-card-desc { font-size: 13px; color: var(--text-secondary); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- КОНСТРУКТОР -->
+        <div id="builder-view">
+            <div class="builder-header">
+                <h1 class="builder-title">ПОРТФОЛИО <span class="b-badge">ПРО</span></h1>
+                <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" title="Переключить тему">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+
+            <div class="settings-card">
+                <h2 class="settings-title">Профиль</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Фотография</label>
+                    <div class="upload-area">
+                        <input type="file" id="avatar-input" accept="image/*" onchange="updateImagePreview(this, 'avatar-preview-box')">
+                        <div id="avatar-preview-box">
+                            <span class="u-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                            </span>
+                            <div class="u-text">Загрузить аватар</div>
+                            <div class="u-hint">Рекомендуется 400x400px</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Имя и Фамилия</label>
+                    <input type="text" class="b-input" id="name-input" placeholder="Например: Иван Иванов" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Специализация</label>
+                    <input type="text" class="b-input" id="role-input" placeholder="Например: Разработчик курсов, Методист" autocomplete="off">
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">О себе</label>
+                    <textarea class="b-input" id="quote-input" placeholder="Расскажите о своем опыте и навыках..."></textarea>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h2 class="settings-title">Контакты</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Персональная ссылка</label>
+                    <div class="prefix-wrap">
+                        <span>prtfl.pro/</span>
+                        <input type="text" class="b-input" id="username-input" placeholder="nickname" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Telegram (для кнопки "Написать")</label>
+                    <div class="prefix-wrap">
+                        <span>t.me/</span>
+                        <input type="text" class="b-input" id="tg-input" placeholder="username" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h2 class="settings-title">Работы <span id="proj-counter" style="color: var(--text-tertiary); font-weight:400; font-size:14px;">1/3</span></h2>
+
+                <div id="projects-container">
+                    <div class="proj-item" id="proj-1">
+                        <button class="remove-btn" style="display:none;" onclick="removeProj('proj-1')">Удалить</button>
+
+                        <div class="form-group">
+                            <label class="form-label">Обложка проекта</label>
+                            <div class="upload-area" style="padding: 16px;">
+                                <input type="file" class="proj-cover" accept="image/*" onchange="updateImagePreview(this, 'cover-preview-1')">
+                                <div id="cover-preview-1">
+                                    <span class="u-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                    </span>
+                                    <div class="u-text">Загрузить миниатюру</div>
+                                    <div class="u-hint">Соотношение 4:3</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Название</label>
+                            <input type="text" class="b-input proj-title" placeholder="Имя проекта" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Описание</label>
+                            <textarea class="b-input proj-desc" style="min-height: 60px;" placeholder="Краткая суть..."></textarea>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Ссылка на кейс</label>
+                            <input type="url" class="b-input proj-link" placeholder="https://..." autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="add-proj-btn" id="add-proj-btn" onclick="addProject()">+ Добавить работу</button>
+            </div>
+
+            <div class="footer-credits">
+                Создано командой <span>КУРСОМАНИЯ</span><br>для сообщества разработчиков курсов
+            </div>
+
+            <div class="bottom-action-bar">
+                <div class="action-container">
+                    <button class="b-btn b-btn-secondary" onclick="openPreview()">Предпросмотр</button>
+                    <button class="b-btn b-btn-primary" onclick="alert('Готово к деплою базы!')">Опубликовать профиль</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- РЕЖИМ ПРОСМОТРА (BEHANCE PROFILE) -->
+        <div id="viewer-view" class="hidden">
+            <div class="behance-nav">
+                <div class="nav-logo">ПОРТФОЛИО</div>
+                <button class="close-preview" onclick="closePreview()">Редактировать</button>
+            </div>
+
+            <div class="v-profile-banner">
+                <div class="v-avatar">
+                    <img src="" id="v-avatar-img" style="display:none;">
+                    <div id="v-avatar-placeholder" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                        <svg class="v-avatar-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                </div>
+
+                <h1 class="v-name" id="v-name">Имя Фамилия</h1>
+                <p class="v-role" id="v-role">Специализация</p>
+
+                <div id="v-contact-box">
+                    <a href="#" id="v-tg-link" target="_blank" class="v-hire-me">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Написать сообщение
+                    </a>
+                </div>
+
+                <p class="v-about" id="v-quote">О себе...</p>
+            </div>
+
+            <div class="v-portfolio-section">
+                <h3 class="v-section-title">Работы</h3>
+                <div class="v-grid" id="v-projects-list">
+                    <!-- Сюда вставляются карточки -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sunIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+        const moonIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+        const imgIcon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`;
+
+        let isDark = false;
+        function toggleTheme() {
+            isDark = !isDark;
+            const root = document.documentElement;
+            const btn = document.getElementById('theme-btn');
+            if (isDark) {
+                root.setAttribute('data-theme', 'dark');
+                btn.innerHTML = sunIcon;
+            } else {
+                root.removeAttribute('data-theme');
+                btn.innerHTML = moonIcon;
+            }
+        }
+
+        function updateImagePreview(input, containerId) {
+            if (input.files && input.files[0]) {
+                const url = URL.createObjectURL(input.files[0]);
+                const container = document.getElementById(containerId);
+                const radius = containerId.includes('avatar') ? '50%' : '8px';
+                container.innerHTML = `<img src="${url}" style="width:100%; height:100%; object-fit:cover; border-radius:${radius}; position:absolute; top:0; left:0;">`;
+            }
+        }
+
+        let projCount = 1;
+        function addProject() {
+            if(projCount >= 3) return;
+            projCount++;
+            document.getElementById('proj-counter').textContent = `${projCount}/3`;
+
+            if(projCount > 1) {
+                document.querySelector('#proj-1 .remove-btn').style.display = 'block';
+            }
+
+            const cont = document.getElementById('projects-container');
+            const div = document.createElement('div');
+            div.className = 'proj-item';
+            div.id = `proj-${projCount}`;
+            div.innerHTML = `
+                <button class="remove-btn" onclick="removeProj('${div.id}')">Удалить</button>
+                <div class="form-group">
+                    <label class="form-label">Обложка проекта</label>
+                    <div class="upload-area" style="padding: 16px;">
+                        <input type="file" class="proj-cover" accept="image/*" onchange="updateImagePreview(this, 'cover-preview-${projCount}')">
+                        <div id="cover-preview-${projCount}">
+                            <span class="u-icon">${imgIcon}</span>
+                            <div class="u-text">Загрузить миниатюру</div>
+                            <div class="u-hint">Соотношение 4:3</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Название</label>
+                    <input type="text" class="b-input proj-title" placeholder="Имя проекта" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Описание</label>
+                    <textarea class="b-input proj-desc" style="min-height: 60px;" placeholder="Краткая суть..."></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Ссылка на кейс</label>
+                    <input type="url" class="b-input proj-link" placeholder="https://..." autocomplete="off">
+                </div>
+            `;
+            cont.appendChild(div);
+            if(projCount >= 3) document.getElementById('add-proj-btn').style.display = 'none';
+        }
+
+        function removeProj(id) {
+            document.getElementById(id).remove();
+            projCount--;
+            document.getElementById('proj-counter').textContent = `${projCount}/3`;
+            if (projCount === 1) document.querySelector('.remove-btn').style.display = 'none';
+            document.getElementById('add-proj-btn').style.display = 'block';
+        }
+
+        function openPreview() {
+            document.getElementById('v-name').textContent = document.getElementById('name-input').value || 'Имя Фамилия';
+            document.getElementById('v-role').textContent = document.getElementById('role-input').value || 'Специализация';
+            document.getElementById('v-quote').textContent = document.getElementById('quote-input').value || 'Информация о вас...';
+
+            const avInput = document.getElementById('avatar-input');
+            const vAvImg = document.getElementById('v-avatar-img');
+            const vAvPlace = document.getElementById('v-avatar-placeholder');
+
+            if(avInput.files && avInput.files[0]) {
+                vAvImg.src = URL.createObjectURL(avInput.files[0]);
+                vAvImg.style.display = 'block';
+                vAvPlace.style.display = 'none';
+            } else {
+                vAvImg.style.display = 'none';
+                vAvPlace.style.display = 'flex';
+            }
+
+            const tg = document.getElementById('tg-input').value.replace('@', '').trim();
+            const contactBox = document.getElementById('v-contact-box');
+            if(tg) {
+                contactBox.style.display = 'block';
+                document.getElementById('v-tg-link').href = `https://t.me/${tg}`;
+            } else {
+                contactBox.style.display = 'none';
+            }
+
+            const list = document.getElementById('v-projects-list');
+            list.innerHTML = '';
+            document.querySelectorAll('.proj-item').forEach(block => {
+                const title = block.querySelector('.proj-title').value || 'Проект';
+                const desc = block.querySelector('.proj-desc').value || '';
+                const link = block.querySelector('.proj-link').value || '#';
+
+                const covInput = block.querySelector('.proj-cover');
+                let imgHtml = '';
+                if(covInput.files && covInput.files[0]) {
+                    imgHtml = `<img src="${URL.createObjectURL(covInput.files[0])}" class="v-card-img">`;
+                } else {
+                    imgHtml = `<div class="v-card-img"><span style="color:var(--text-tertiary);">${imgIcon}</span></div>`;
+                }
+
+                list.innerHTML += `
+                    <a href="${link}" target="_blank" class="v-card">
+                        ${imgHtml}
+                        <div class="v-card-info">
+                            <h3 class="v-card-title">${title}</h3>
+                            <p class="v-card-desc">${desc}</p>
+                        </div>
+                    </a>
+                `;
+            });
+
+            document.getElementById('builder-view').classList.add('hidden');
+            document.getElementById('viewer-view').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function closePreview() {
+            document.getElementById('viewer-view').classList.add('hidden');
+            document.getElementById('builder-view').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
